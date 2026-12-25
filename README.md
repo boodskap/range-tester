@@ -20,7 +20,7 @@ There is no solar panel, because it is used indoors and lies in a drawer the res
 
 ## Contents
 
-[How it fits together](#how-it-fits-together) · [Parts and cost](#parts-and-cost) · [Printing](#printing) · [Wiring](#wiring) · [Loading the firmware](#loading-the-firmware) · [Assembly](#assembly) · [Using it](#using-it) · [Battery life](#battery-life) · [LoRaWAN](#using-a-lorawan-gateway) · [Limits and cautions](#limits-and-cautions) · [To make this a product](#to-make-this-a-product)
+[How it fits together](#how-it-fits-together) · [Parts and cost](#parts-and-cost) · [Printing](#printing) · [Wiring](#wiring) · [Circuit board](#circuit-board) · [Loading the firmware](#loading-the-firmware) · [Assembly](#assembly) · [Using it](#using-it) · [Battery life](#battery-life) · [LoRaWAN](#using-a-lorawan-gateway) · [Limits and cautions](#limits-and-cautions) · [To make this a product](#to-make-this-a-product)
 
 ## How it fits together
 
@@ -28,7 +28,7 @@ There is no solar panel, because it is used indoors and lies in a drawer the res
 
 ![Exploded view of the range tester with its parts named](docs/images/exploded.png)
 
-The pictures are drawn from the 3D model. Small details on the bought boards are simplified. The antenna, the magnetic contacts, the screws and the wires are left out.
+The pictures are drawn from the 3D model. Small details on the bought boards are simplified. The antenna, the magnetic contacts, the screws and the wires are left out. They show the hand-wired version. With the [circuit board](#circuit-board), the two radio boards sit side by side.
 
 ## Parts and cost
 
@@ -47,6 +47,8 @@ One tester costs about **₹2,350** in parts, plus about ₹230 for the case and
 | PETG filament, about 70 g | | 90 |
 | M2.5 × 8 mm screws: 6 pan head, 4 countersunk | | 40 |
 | Thin wire, heat-shrink, foam tape, glue | | 100 |
+
+If you use the circuit board, add the board and its small parts, listed in [its parts list](hardware/pcb/fabrication/range_tester_parts_list.csv), four M2 × 5 mm screws, and ready-made leads for the plugs: JST PH 2-pin, XH 2-pin and XH 4-pin. We have no price for these yet.
 
 You also need a soldering iron, a multimeter, a USB-C cable and a USB charger.
 
@@ -92,6 +94,39 @@ In the pack: cell red to B+ and black to B− on the charger board, then OUT+ an
 
 The radio uses D1 to D5 and D8 to D10, so leave those free. The BAT pads are under the XIAO: solder that lead before the radio board covers them.
 
+## Circuit board
+
+![Top and bottom of the circuit board](docs/images/pcb.png)
+
+![The board with the radio boards on it](docs/images/pcb_assembled.png)
+
+The board replaces the wiring above. The radio boards are the same bought ones, and the program does not change. The screen, the switch and the battery pack get plugs. Hand wiring stays the other way to build it.
+
+> [!IMPORTANT]
+> This board has been designed and checked on a computer only. Nobody has made or tested one. Have someone qualified review it before you order it.
+
+**What the board changes in the circuit:** a transistor (Q1) protects the XIAO from a reversed battery, and two capacitors steady the radio's supply. D0 does not reach the LoRa board, so there is no pin to cut. The button on the LoRa board does nothing.
+
+| Plug | Goes to |
+|---|---|
+| `J1` BATTERY, JST PH 2-pin | The spring half of the contacts in the case. Check + and − with a meter, because ready-made leads differ |
+| `J2` BUTTON, JST XH 2-pin | Two opposite legs of the switch, either way round |
+| `J3` SCREEN, JST XH 4-pin | The screen's GND, VCC, SCL and SDA. Go by the names, because screens are sold in different orders |
+
+**To order it,** send [the Gerber files](hardware/pcb/fabrication/range_tester_gerbers.zip) to a board maker: 2 layers, 1.6 mm, lead-free finish. The maker can also fit the small parts from [the parts list](hardware/pcb/fabrication/range_tester_parts_list.csv) and [the placement file](hardware/pcb/fabrication/range_tester_placement.csv). Fill in the shop's part numbers yourself, and check each part's direction in the maker's preview. The plugs and the radio boards are soldered by hand.
+
+**To build it:**
+
+1. Solder the small parts, then the three sockets.
+2. Solder a short stiff wire to each BAT pad under the XIAO, standing straight down. Put the XIAO on, with its USB socket at the end marked USB and the wires through the two inner holes. Check that the wires touch nothing else, solder the 14 pins and the two wires, and cut them to 2 mm or less.
+3. Solder two 1 × 7 pin rows for the LoRa board. Fit the antenna, and plug the board on **face down, with its button at the end marked BUTTON**. The wrong way round puts the supply on the wrong pins.
+4. Check with a meter, with no battery and no USB, that BAT+ and GND, 3V3 and GND, and 5V and GND are not joined.
+5. Power it from USB first, without the battery, and [load the program](#loading-the-firmware). There is no room for a USB plug once the board is in the case.
+6. Unplug USB. Lay the wires from the contacts through the notch in the board's edge, and fix the board on the four posts in the case. **M2 × 5 mm is the longest screw that fits:** a longer one can come through the floor.
+7. Plug in the button, the screen and the battery lead. Keep the wires out of the way of the clamp, and close the lid.
+
+We checked in the 3D model that the board fits between the case, the clamp and the switch. The heights of the bought radio boards and their sockets are our estimate, so measure yours before you order. The board can be changed in KiCad 9: open `range_tester.kicad_pro` in [`hardware/pcb`](hardware/pcb), or see [the schematic](hardware/pcb/fabrication/range_tester_schematic.pdf). The 3D models of the standard parts come from KiCad's library (CC BY-SA 4.0, with an exception for designs).
+
 ## Loading the firmware
 
 The program loads from the Arduino IDE over USB-C. **Fit the antenna before you power the radio.**
@@ -114,7 +149,9 @@ The receiver needs the version from 25 December 2026 or later to show the names 
 
 Test everything on the table first, on USB power and without the battery.
 
-1. Cut the D0 pin and check it, as described under [Wiring](#wiring). Solder thin wires, about 8 cm long, straight to the screen's four pins and to two opposite legs of the switch. Do not fit a pin header: it is too tall.
+With the circuit board, follow [its own steps](#circuit-board) in place of the radio's wiring here: fit leads with plugs in step 1, and skip step 8 except for the antenna.
+
+1. Hand-wired: cut the D0 pin and check it, as described under [Wiring](#wiring). Solder thin wires, about 8 cm long, straight to the screen's four pins and to two opposite legs of the switch. Do not fit a pin header: it is too tall.
 2. Lay the lid face down. Drop the button into its hole, rim up.
 3. Lay the screen face down over the window, and line up the lit area through it. Two thin strips of double-sided tape on the edge of the glass hold it.
 4. Put foam tape about 1 mm thick on the clamp's two rails. Set the switch between the two small fences, stem up, with its legs in the slots.
@@ -162,7 +199,7 @@ A sensor that is heard badly raises its power by itself, by up to 6 dB over what
 
 Places count from 1 each time it is switched on, and place 1 is where you switched it on. Write down which number was which room.
 
-While it rests, it reports every 12 hours. That is its only setting, `period_s`, and it can be changed on the receiver's web page, from a LoRaWAN gateway and over USB. For USB, take the lid off, open the Arduino IDE's Serial Monitor with line ending "New Line" and type `help`.
+While it rests, it reports every 12 hours. That is its only setting, `period_s`, and it can be changed on the receiver's web page, from a LoRaWAN gateway and over USB. For USB, take the lid off (and the circuit board out, if you use one), open the Arduino IDE's Serial Monitor with line ending "New Line" and type `help`.
 
 ### To charge it
 
@@ -208,6 +245,7 @@ It then asks the network how well the gateway heard it (a "link check"). There a
 - **It keeps the radio channel busy** for about a sixth of the time while it tests. Other sensors on the same receiver may have to repeat a report, which they do by themselves.
 - **Range** has not been measured yet. That is what this tool is for.
 - **Battery.** Charge the pack where you can see it, on a hard surface, at room temperature. Do not use a swollen, dented or unprotected cell. Do not carry a loose pack with keys or coins, because its contacts are live. For beginners: solder and test on USB power, and let someone experienced help with the lithium cell.
+- **For the hand, not the wall.** The case has no holes for wall screws. The latch of the battery pack was simulated and not tried, so print one pack first and try it.
 - **Dry places only.** The case does not keep out water.
 - **Privacy.** Reports to the home receiver are signed, so they cannot be forged without your key, but they are not encrypted. LoRaWAN encrypts them.
 - **Radio rules.** The home link uses 865.4 MHz, in India's licence-exempt 865 to 868 MHz band. Other countries have other rules.
@@ -216,9 +254,9 @@ It then asks the network how well the gateway heard it (a "link check"). There a
 
 This repository is meant as a starting point that a company can take further.
 
-- **Still untested:** everything physical. First print one, then compare its readings with a second unit side by side, measure the current while testing and resting, and check the verdicts against real sensors that are left in place for a week.
+- **Still untested:** everything physical, the circuit board included. First print one, then compare its readings with a second unit side by side, measure the current while testing and resting, and check the verdicts against real sensors that are left in place for a week.
 - **Calibrate the verdicts.** The 10 dB and 4 dB limits in [`range_logic.h`](firmware/range_tester/range_logic.h) are engineering judgment. Field data from different houses should set them.
-- **Hardware:** one circuit board with the radio module, screen, switch and charger in place of loose boards and wires, with a proper battery gauge and a known sleep current. A cover glass over the screen, a molded case, and a drop test.
+- **Hardware:** the [circuit board](#circuit-board) here still carries bought radio boards. The next step is one board with its own certified radio module, the screen, the switch and the charger, with a proper battery gauge and a known sleep current. A cover glass over the screen, a molded case, and a drop test.
 - **Antenna:** measure and tune it in the final case and in a hand.
 - **Features worth adding:** room names on the tester, a map or a report in an app, and a log for installers.
 - **Security:** a key of its own for each unit, set at the factory, in place of one shared `LINK_KEY`, and signed firmware updates.
@@ -230,7 +268,7 @@ This repository is meant as a starting point that a company can take further.
 |---|---|
 | [`firmware/range_tester`](firmware/range_tester) | The program. `range_tester.ino`, `range_logic.h` and `screen.h` belong to the tester. `sensor_node.h` and `sensor_link.h` are shared with other sensor products and come from the [receiver's repository](https://github.com/boodskap/lora-receiver) |
 | [`lorawan`](lorawan) | Payload formatter for The Things Stack and ChirpStack |
-| [`hardware`](hardware) | STL, 3MF and STEP files, and the parametric source |
+| [`hardware`](hardware) | STL, 3MF and STEP files, and the parametric source. [`pcb`](hardware/pcb) has the circuit board: KiCad project, files for the board maker, schematic |
 | [`docs`](docs) | Wiring diagram and pictures |
 | [`tests`](tests) | Checks that need no hardware: `tests/run.sh` |
 

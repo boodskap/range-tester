@@ -70,14 +70,20 @@ part "Case" {
   sketch wire_plan on xz(-16 mm) { way = rect(5 mm, 3 mm, center: [-28 mm, 3.5 mm]) }
   wire_way = cut(wire_plan, depth: 25.4 mm)
 
-  // Two wall screws, hidden behind the pack
-  wall_screws = hole(pack_bay.floor, at: [[-5 mm, 19.6 mm], [27 mm, 19.6 mm]], d: 4.5 mm)
+  // why: the shared case has four wall screws here. This tester is carried by hand, so its floor stays closed
 
   // Posts for the lid's screws
   let posts = [[-36.2 mm, 44.4 mm], [36.2 mm, 44.4 mm], [-36.2 mm, 38 mm + room], [36.2 mm, 38 mm + room]]
   sketch posts_plan on electronics_bay.floor { posts = repeat(rect(6.6 mm, 6.6 mm), at: posts) }
   lid_posts = extrude(posts_plan, 19.6 mm)
   lid_pilots = hole(lid_posts.top, at: posts, d: 2.1 mm, depth: 9 mm)
+
+  // Four posts for the circuit board, with M2 x 5 mm screws. Hand-wired units don't use them.
+  // why: the shared case's third post would sit under the XIAO here
+  let board_at = [[-21 mm, 43.9 mm], [29.6 mm, 43.9 mm], [-21 mm, 73.6 mm], [29.6 mm, 73.6 mm]]
+  sketch board_posts_plan on electronics_bay.floor { posts = repeat(circle(d: 5 mm), at: board_at) }
+  board_posts = extrude(board_posts_plan, 2.5 mm)
+  board_pilots = hole(board_posts.top, at: board_at, d: 1.6 mm, depth: 3.8 mm)
 
   frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
   frame print_bed = place(body.bottom, at: [0, 0])
