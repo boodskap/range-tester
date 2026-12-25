@@ -70,6 +70,12 @@ Use PETG or ASA, a 0.4 mm nozzle, 0.2 mm layers and 4 walls. PLA is not a good c
 
 The diagram is also in [a PDF](docs/wiring_diagram.pdf) for printing.
 
+**Cut one pin before you join the two boards.** By Seeed's board files, the radio board has a 10 kΩ resistor from D0 to 3V3 and a small button of its own on D0. The tester's button would work with them, but the cut keeps D0 for our button alone, and we do it on every sensor.
+
+1. Find D0 on the XIAO: the first pin on the left, with the USB socket at the top. Cut that pin flush with its black strip, so that it can't enter the radio board. If the strip isn't soldered yet, pull that one pin out instead.
+2. Solder the button's wire to D0 on the XIAO itself, and the battery lead to the BAT pads underneath. Then plug the radio board on.
+3. With no battery and no USB, measure between D0 and 3V3. If the meter shows about 10 kΩ, the pin still touches the radio board.
+
 ![Wiring diagram with every part named](docs/images/wiring.png)
 
 | From | To |
@@ -80,7 +86,7 @@ The diagram is also in [a PDF](docs/wiring_diagram.pdf) for printing.
 | GND | Screen GND, and one leg of the switch |
 | D6 | Screen SDA |
 | D7 | Screen SCL |
-| D0 | The other leg of the switch, on the opposite corner |
+| D0, on the XIAO itself, with its pin cut | The other leg of the switch, on the opposite corner |
 
 In the pack: cell red to B+ and black to B− on the charger board, then OUT+ and OUT− to the flat half of the contacts.
 
@@ -108,7 +114,7 @@ The receiver needs the version from 25 December 2026 or later to show the names 
 
 Test everything on the table first, on USB power and without the battery.
 
-1. Solder thin wires, about 8 cm long, straight to the screen's four pins and to two opposite legs of the switch. Do not fit a pin header: it is too tall.
+1. Cut the D0 pin and check it, as described under [Wiring](#wiring). Solder thin wires, about 8 cm long, straight to the screen's four pins and to two opposite legs of the switch. Do not fit a pin header: it is too tall.
 2. Lay the lid face down. Drop the button into its hole, rim up.
 3. Lay the screen face down over the window, and line up the lit area through it. Two thin strips of double-sided tape on the edge of the glass hold it.
 4. Put foam tape about 1 mm thick on the clamp's two rails. Set the switch between the two small fences, stem up, with its legs in the slots.
