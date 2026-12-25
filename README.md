@@ -20,7 +20,15 @@ There is no solar panel, because it is used indoors and lies in a drawer the res
 
 ## Contents
 
-[Parts and cost](#parts-and-cost) · [Printing](#printing) · [Wiring](#wiring) · [Loading the firmware](#loading-the-firmware) · [Assembly](#assembly) · [Using it](#using-it) · [Battery life](#battery-life) · [LoRaWAN](#using-a-lorawan-gateway) · [Limits and cautions](#limits-and-cautions) · [To make this a product](#to-make-this-a-product)
+[How it fits together](#how-it-fits-together) · [Parts and cost](#parts-and-cost) · [Printing](#printing) · [Wiring](#wiring) · [Loading the firmware](#loading-the-firmware) · [Assembly](#assembly) · [Using it](#using-it) · [Battery life](#battery-life) · [LoRaWAN](#using-a-lorawan-gateway) · [Limits and cautions](#limits-and-cautions) · [To make this a product](#to-make-this-a-product)
+
+## How it fits together
+
+![Cutaway of the range tester on a table, showing the screen, the button, the radio and the battery pack](docs/images/cutaway.png)
+
+![Exploded view of the range tester with its parts named](docs/images/exploded.png)
+
+The pictures are drawn from the 3D model. Small details on the bought boards are simplified. The antenna, the magnetic contacts, the screws and the wires are left out.
 
 ## Parts and cost
 

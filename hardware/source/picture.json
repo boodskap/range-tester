@@ -1,0 +1,181 @@
+{
+ "model": "model.json",
+ "out": "docs/images",
+ "looks": {
+  "pack": "blue",
+  "cover": "blue",
+  "clamp": "teal",
+  "button": "orange",
+  "cell": "lipo",
+  "charger": "board:90",
+  "radio": "xiao_radio",
+  "oled": "black",
+  "switch": "dark"
+ },
+ "cutaway": {
+  "cut": [
+   "case",
+   "lid",
+   "pack",
+   "cover",
+   "clamp"
+  ],
+  "plane": {
+   "axis": "x",
+   "at": 33.5,
+   "remove": "+"
+  },
+  "view": [
+   1,
+   -0.5,
+   0.62
+  ],
+  "scene": [
+   {
+    "name": "table",
+    "box": [
+     130,
+     125,
+     6
+    ],
+    "at": [
+     5,
+     38,
+     -3
+    ],
+    "look": "wood"
+   }
+  ],
+  "labels": {
+   "oled": [
+    "Screen",
+    "says GOOD, FAIR or WEAK"
+   ],
+   "button": [
+    "Button",
+    "press at each place",
+    "r"
+   ],
+   "radio": [
+    "XIAO + LoRa radio",
+    "asks the receiver"
+   ],
+   "lid": [
+    "Lid",
+    "window for the screen",
+    "l"
+   ],
+   "cell": [
+    "LiPo battery",
+    "1800 mAh",
+    "l"
+   ],
+   "pack": [
+    "Battery pack",
+    "snaps out to charge"
+   ],
+   "table": [
+    "Shelf or table",
+    "where a sensor might go",
+    "r"
+   ]
+  }
+ },
+ "exploded": {
+  "rows": [
+   "lid",
+   [
+    "button",
+    "oled"
+   ],
+   "switch",
+   "clamp",
+   "pack",
+   [
+    "cell",
+    "charger"
+   ],
+   "cover",
+   "radio",
+   "case"
+  ],
+  "shift": {
+   "pack": [
+    0,
+    20,
+    0
+   ],
+   "cell": [
+    0,
+    20,
+    0
+   ],
+   "charger": [
+    0,
+    20,
+    0
+   ],
+   "cover": [
+    0,
+    20,
+    0
+   ]
+  },
+  "labels": {
+   "lid": [
+    "Lid",
+    "printed"
+   ],
+   "button": [
+    "Button",
+    "printed",
+    "r"
+   ],
+   "oled": [
+    "OLED screen",
+    "0.96 inch, SSD1306",
+    "l"
+   ],
+   "switch": [
+    "Push switch",
+    "12 × 12 × 7.3 mm",
+    "r"
+   ],
+   "clamp": [
+    "Clamp",
+    "printed, holds the screen",
+    "l"
+   ],
+   "pack": [
+    "Pack shell",
+    "printed",
+    "r"
+   ],
+   "cell": [
+    "LiPo cell 103450",
+    "1800 mAh, protected",
+    "r"
+   ],
+   "charger": [
+    "Charger board",
+    "TP4056, USB-C",
+    "l"
+   ],
+   "cover": [
+    "Pack cover",
+    "printed",
+    "r"
+   ],
+   "radio": [
+    "XIAO + LoRa radio",
+    "nRF52840, SX1262",
+    "l"
+   ],
+   "case": [
+    "Case",
+    "printed",
+    "r"
+   ]
+  }
+ }
+}
