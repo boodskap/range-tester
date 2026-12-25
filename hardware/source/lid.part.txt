@@ -1,0 +1,46 @@
+partdown 3
+part "Lid with screen window" {
+  use case = part("case.part")
+  material "PETG"
+  color "#ece9e1"
+  made by print(walls: 4, infill: 30)
+  or made by print(walls: 4, infill: 30), material "ASA"
+  // rough: usual size of a 0.96 inch screen module. Sellers rarely draw it, so measure yours.
+  param window_w = 24.6 mm in 20..32 mm "Window width"
+  param window_h = 13.4 mm in 10..18 mm "Window height"
+  param window_up = 1.6 mm in -4..4 mm "Window above the middle of the screen board"
+  param button_d = 10.6 mm in 8..14 mm "Hole for the button"
+  let room = case.room
+  let width = room + 2.6 mm
+  let mid = 41.2 mm + room / 2
+  // The screen board's middle is at x -17, and the switch is at x 5
+  let screen_x = -17 mm
+  let button_x = 5 mm
+  // Covers the electronics bay, level with the pack's face
+  sketch plan on xy(21.6 mm) { outline = rect(82.8 mm, width, center: [0, 40.6 mm + width / 2]) }
+  plate = extrude(plan, 2 mm)
+  far_corners = fillet(edges(plate.back, plate.left + plate.right), 5 mm)
+  soft = chamfer(edges(plate.top, plate.sides + far_corners), 0.6 mm)
+  // Three bosses that the clamp for the screen and the switch is screwed to
+  let boss_at = [[-34.5 mm, mid], [1 mm, mid - 11.7 mm], [1 mm, mid + 11.7 mm]]
+  sketch boss_plan on xy(15.6 mm) { bosses = repeat(circle(d: 6 mm), at: boss_at) }
+  bosses = extrude(boss_plan, 6 mm)
+  boss_pilots = hole(bosses.bottom, at: [[-34.5 mm, 0 - mid], [1 mm, 11.7 mm - mid], [1 mm, 0 - 11.7 mm - mid]], d: 2.1 mm, depth: 6.6 mm)
+  // Window over the lit part of the screen, bevelled so that it reads from the side
+  sketch window_plan on xy(23.6 mm) { window = rect(window_w, window_h, center: [screen_x, mid + window_up], corner: 1 mm) }
+  window = cut(window_plan, depth: 2 mm)
+  window_bevel = chamfer(edges(plate.top, window.walls), 1.2 mm)
+  // The button comes through here
+  sketch button_plan on xy(23.6 mm) { hole = circle(d: button_d, center: [button_x, mid]) }
+  button_hole = cut(button_plan, depth: 2 mm)
+  screws = hole(plate.top, at: [[-36.2 mm, 44.4 mm], [36.2 mm, 44.4 mm], [-36.2 mm, 38 mm + room], [36.2 mm, 38 mm + room]], d: 2.8 mm, countersink_d: 5 mm)
+  // Name, sunk so that it prints well face down
+  sketch name_plan on xy(23.6 mm) {
+    a = text("LoRa", height: 3.6 mm, font: bold, at: [14.5 mm, mid + 5.6 mm])
+    b = text("RANGE", height: 3.6 mm, font: bold, at: [14.5 mm, mid - 0.8 mm])
+    c = text("TESTER", height: 3.6 mm, font: bold, at: [14.5 mm, mid - 7.2 mm])
+  }
+  name = cut(name_plan, depth: 0.4 mm)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(plate.top, at: [0, 56 mm])
+}
