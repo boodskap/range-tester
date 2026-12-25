@@ -1,6 +1,6 @@
 # LoRa Range Tester
 
-A handheld tester that shows where a radio sensor would work. Carry it through the house, press the button at each place, and the screen says GOOD, FAIR, WEAK or NOTHING. It works with a [home receiver](https://github.com/boodskap/lora-receiver) or a LoRaWAN gateway. You can print and build it yourself.
+A handheld tester that shows where a radio sensor would work. Carry it through the house, press the button at each place, and the screen says GOOD, FAIR, WEAK or NOTHING. It works with a [home receiver](https://github.com/boodskap/lora-receiver) or a LoRaWAN gateway, and the receiver can pass the results on to [Boodskap](https://boodskap.io), an IoT platform. You can print and build it yourself.
 
 ![The range tester, with its screen showing a good place](docs/images/range_tester.png)
 
