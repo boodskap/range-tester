@@ -143,6 +143,7 @@ void walk() {
   show(view);
 
   while (!Serial && millis() - pressedAt < OFF_AFTER_MS && view.batteryMv >= BATTERY_STOP_MV) {
+    stillRunning();
     const Button::Press press = button.take(millis());
     if (press == Button::Press::kLong) break;
     if (press == Button::Press::kShort) {

@@ -47,5 +47,6 @@ bool joinLorawan();
 bool sendAndWait(sensorlink::Report& report, sensorlink::Answer& answer);
 bool reportToGateway(const sensorlink::Report& report);
 inline uint16_t readBatteryMv() { return fakeBatteryMv; }
+inline void stillRunning() {}
 inline void beginNode() { prepareSensor(); }
 inline void runNode() {}
