@@ -109,6 +109,8 @@ The board replaces the wiring above. The radio boards are the same bought ones, 
 > [!IMPORTANT]
 > This board has been designed and checked on a computer only. Nobody has made or tested one. Have someone qualified review it before you order it.
 
+**Try its shape on paper first.** Print the [paper template](hardware/pcb/fabrication/range_tester_paper_template.pdf) on A4 at 100 % ("Actual size"), check its rulers, stick it on card, cut it out and lay it in the printed case. It shows the outline, the screw holes and the height, not the circuit.
+
 **What the board changes in the circuit:** a transistor (Q1) protects the XIAO from a reversed battery, and two capacitors steady the radio's supply. D0 does not reach the LoRa board, so there is no pin to cut. The button on the LoRa board does nothing.
 
 | Plug | Goes to |
