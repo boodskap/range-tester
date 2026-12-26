@@ -38,7 +38,7 @@ One tester costs about **₹2,350** in parts, plus about ₹230 for the case and
 |---|---|---|
 | **Electronics** | | **2,350** |
 | Seeed XIAO nRF52840 with Wio-SX1262 kit, antenna included ([Robocraze](https://robocraze.com/products/seeed-studio-xiao-nrf52840-module-wio-sx1262-kit-for-meshtastic)) | 1 | 1,519 |
-| LiPo cell 103450, 3.7 V 1800 mAh, with protection ([Probots](https://probots.co.in/3-7v-1800mah-lipo-battery-103450-open-ended.html)) | 1 | 339 |
+| LiPo cell 103450, 3.7 V 1800 mAh, with protection board, at most 50.5 mm long over everything ([Probots](https://probots.co.in/3-7v-1800mah-lipo-battery-103450-open-ended.html)) | 1 | 339 |
 | OLED screen 0.96 inch, 128 × 64, I2C, 4 pins, SSD1306 ([Probots](https://probots.co.in/0-96-inch-128-x-64-spi-i2c-4pin-oled-blue-display-module-ssd1306-controller.html), ₹209 plus GST) | 1 | 247 |
 | Magnetic spring contact pair, 2-pin ([Probots](https://probots.co.in/2p-magnetic-spring-loaded-pogo-pin-male-female-connector-socket-2-54-mm-pitch-dip.html)) | 1 | 149 |
 | Push switch 12 × 12 × 7.3 mm with a square stem, sold in packs of 5 to 10 | 1 pack | 50 |
@@ -47,6 +47,8 @@ One tester costs about **₹2,350** in parts, plus about ₹230 for the case and
 | PETG filament, about 70 g | | 90 |
 | M2.5 × 8 mm screws: 6 pan head, 4 countersunk | | 40 |
 | Thin wire, heat-shrink, foam tape, glue | | 100 |
+
+> **The battery cell's length:** ask the shop for it or measure it before you buy several: many are 51 to 54 mm and do not fit. Never press, bend or fold a cell to make it fit. If yours is longer, take type 103048 (48 x 30 x 10 mm, about 1500 mAh) or 103040 (40 x 30 x 10 mm, 1200 mAh), also with a protection board. The battery then lasts about a sixth or a third less.
 
 If you use the circuit board, add the board and its small parts, listed in [its parts list](hardware/pcb/fabrication/range_tester_parts_list.csv), four M2 × 5 mm screws, and ready-made leads for the plugs: JST PH 2-pin, XH 2-pin and XH 4-pin. We have no price for these yet.
 
