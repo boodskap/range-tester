@@ -135,11 +135,9 @@ The program loads from the Arduino IDE over USB-C. **Fit the antenna before you 
 
 1. In Preferences, add this board address: `https://files.seeedstudio.com/arduino/package_seeeduino_boards_index.json`
 2. In Boards Manager, install **Seeed nRF52 Boards**. In Library Manager, install **RadioLib 8.0.0** and **U8g2**.
-3. Change the 16 numbers of `LINK_KEY` in [`config.h`](firmware/range_tester/config.h) to the ones in your receiver. The key in this repository is public, so anybody could pose as your sensor with it. Do not publish yours. This prints a new one, if you have Python:
-   ```sh
-   python3 -c "import secrets; print(', '.join('0x%02X' % b for b in secrets.token_bytes(16)))"
-   ```
-4. Open `firmware/range_tester`, choose **Seeed XIAO nRF52840**, and upload. If the port does not appear, press the reset button twice quickly.
+3. Open `firmware/range_tester`, choose **Seeed XIAO nRF52840**, and upload. If the port does not appear, press the reset button twice quickly.
+
+**Then give it the key of your home.** Until then it speaks with a key that is published in this repository, so anybody could pose as your sensor. On the receiver's page, open **Add a sensor** and press **Show the line**. With the sensor on USB, open the Serial Monitor, with line ending "New Line", send that line, and close the Serial Monitor again. You can do this now, before you close the case.
 
 Close the Serial Monitor before you test: while it is open, the tester waits for settings.
 
@@ -183,7 +181,7 @@ The pictures are drawn from the 3D model. Bought parts are simplified, and wires
 | **GOOD** | All tests answered, at least 10 dB to spare | Put a sensor here |
 | **FAIR** | At most one missed, at least 4 dB to spare | It will probably work. A metre to the side may be better |
 | **WEAK** | Some answers got through | Look for another place, or move the receiver |
-| **NOTHING** | No answer | Is the receiver on, with the same `LINK_KEY`? If so, this place is out of reach |
+| **NOTHING** | No answer | Is the receiver on, and have both the same key? If so, this place is out of reach |
 
 - **dB to spare** is how much weaker the worst of the last five tests could have been and still be read. Closing a door or a person in the way often costs 5 to 10 dB. More than about 20 is never shown for a home receiver, because the radio cannot measure higher.
 - **There** is how well the receiver heard the tester, **Back** how well the tester heard the answer: the signal above the noise. Below 0 is normal for LoRa.
