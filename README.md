@@ -4,6 +4,10 @@ A handheld tester that shows where a radio sensor would work. Carry it through t
 
 ![The range tester, with its screen showing a good place](docs/images/range_tester.png)
 
+![Top and bottom of the circuit board](docs/images/pcb.png)
+
+![The board with the radio boards on it](docs/images/pcb_assembled.png)
+
 > [!IMPORTANT]
 > This is a proof of concept. The program compiles and its logic is tested on a computer, but nothing has been printed, wired or run on real boards yet. Have someone qualified check the design and the wiring before you use it.
 
@@ -98,9 +102,7 @@ The radio uses D1 to D5 and D8 to D10, so leave those free. The BAT pads are und
 
 ## Circuit board
 
-![Top and bottom of the circuit board](docs/images/pcb.png)
-
-![The board with the radio boards on it](docs/images/pcb_assembled.png)
+The pictures of the board are [at the top of this page](#lora-range-tester).
 
 The board replaces the wiring above. The radio boards are the same bought ones, and the program does not change. The screen, the switch and the battery pack get plugs. Hand wiring stays the other way to build it.
 
